@@ -75,6 +75,12 @@ def test_group_words_punctuation_closes_line_early():
     assert [len(g["words"]) for g in groups] == [1, 2, 1]
 
 
+@pytest.mark.parametrize("words_per_line", [0, -1])
+def test_group_words_rejects_non_positive_words_per_line(words_per_line):
+    with pytest.raises(ValueError, match="words_per_line must be at least 1"):
+        group_words(SAMPLE, words_per_line=words_per_line)
+
+
 def test_group_words_empty():
     assert group_words([]) == []
 
