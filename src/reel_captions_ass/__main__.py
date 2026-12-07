@@ -27,18 +27,22 @@ def main(argv=None):
     p.add_argument("--stem", default="captions")
     p.add_argument("--burn", type=Path, default=None,
                    help="video to burn the captions into (needs ffmpeg)")
+    p.add_argument("--quiet", action="store_true",
+                   help="suppress success messages")
     args = p.parse_args(argv)
 
     words = json.loads(args.words.read_text(encoding="utf-8"))
     result = write_captions(words, args.out, style=args.style,
                             words_per_line=args.words_per_line,
                             stem=args.stem)
-    print(f"Wrote {result['ass_path']} and {result['srt_path']} "
-          f"({result['events']} events)")
+    if not args.quiet:
+        print(f"Wrote {result['ass_path']} and {result['srt_path']} "
+              f"({result['events']} events)")
     if args.burn:
         out_video = args.out / f"{args.stem}-captioned.mp4"
         burn_captions(args.burn, result["ass_path"], out_video)
-        print(f"Burned captions into {out_video}")
+        if not args.quiet:
+            print(f"Burned captions into {out_video}")
     return 0
 
 

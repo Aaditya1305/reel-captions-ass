@@ -36,6 +36,7 @@ Or from the command line, with a JSON file of word timestamps:
 
 ```bash
 reel-captions-ass words.json --style pop --out out/
+reel-captions-ass words.json --out out/ --quiet  # write files without success messages
 reel-captions-ass words.json --style hormozi --out out/ --burn video.mp4
 ```
 

@@ -123,3 +123,20 @@ def test_check_caption():
     assert check_caption("unlock your potential") == [
         "caption uses banned AI-sounding phrase: 'unlock'"]
     assert check_caption("unlock your potential", banned=[]) == []
+
+
+def test_cli_quiet_still_writes_identical_caption_files(tmp_path, capsys):
+    import json
+    from reel_captions_ass.__main__ import main
+
+    words = tmp_path / "words.json"
+    words.write_text(json.dumps(SAMPLE), encoding="utf-8")
+    normal = tmp_path / "normal"
+    quiet = tmp_path / "quiet"
+    assert main([str(words), "--out", str(normal)]) == 0
+    assert capsys.readouterr().out.startswith("Wrote ")
+    assert main([str(words), "--out", str(quiet), "--quiet"]) == 0
+    out, err = capsys.readouterr()
+    assert (out, err) == ("", "")
+    for filename in ("captions.ass", "captions.srt"):
+        assert (quiet / filename).read_bytes() == (normal / filename).read_bytes()
