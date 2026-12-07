@@ -7,6 +7,39 @@ format faster-whisper produces — and it writes a `.ass` file (karaoke
 network, no API keys. ffmpeg is only needed if you burn the captions
 into a video.
 
+## What it does
+
+If you make Instagram Reels, TikToks, or YouTube Shorts and you want
+word-by-word karaoke captions — the kind where each word lights up as
+it is spoken — this is the tool that turns Whisper word timestamps
+into `.ass` subtitles. It takes the word timings that faster-whisper
+or WhisperX gives you and produces ready-to-use caption files: a
+karaoke `.ass` file with per-word timing, and a plain `.srt` file for
+platforms and editors that only take SRT. You can also burn captions
+into a video with ffmpeg, using the `--burn` flag on the command line.
+
+It is a subtitle generator for short-form video, not a transcriber:
+you bring the transcription, it does the caption formatting.
+
+## Who it is for
+
+- Creators posting Reels, TikToks, and Shorts who want auto captions
+  that look like the big finance and motivation pages, without paying
+  for a caption app.
+- Editors who already transcribe with Whisper or faster-whisper and
+  need a simple way to turn those word timestamps into `.ass` or
+  `.srt` subtitles for CapCut, Premiere, or ffmpeg.
+- Anyone building a reel pipeline in Python who wants a small,
+  dependency-free caption step they can call from code or the CLI.
+
+## Why this exists
+
+Most caption tools either charge a subscription, need an account, or
+only export plain subtitles with no word timing. This package does one
+job: word-level karaoke captions for short-form video, in five styles
+— `pop`, `karaoke`, `hormozi`, `clean`, and `dead-deeds` — with
+nothing to install beyond Python itself and nothing phoning home.
+
 ## Install
 
 ```bash

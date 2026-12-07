@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}
 authors = [{name = "Naman Kumar Chotia", email = "namankumarchotia@gmail.com"}]
-keywords = ["captions", "karaoke", "ass", "srt", "whisper", "reels", "shorts"]
+keywords = ["word-level-captions", "karaoke-captions", "whisper-captions", "faster-whisper", "instagram-reels-captions", "tiktok-captions", "youtube-shorts-captions", "auto-captions", "subtitle-generator", "burn-captions", "ffmpeg-captions", "ass-subtitles", "srt-subtitles", "short-form-video", "reel-captions"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
