@@ -74,6 +74,9 @@ def group_words(words, words_per_line=3):
     Returns a list of ``{"start", "end", "words"}`` groups. Punctuation
     at a word end closes a line early (a natural breath).
     """
+    if words_per_line < 1:
+        raise ValueError("words_per_line must be at least 1")
+
     groups, cur = [], []
     for w in words:
         cur.append(w)
